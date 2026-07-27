@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bna.dev/schemas/contradiction-leaf/1.0.0.json",
+  "title": "BNA contradiction leaf",
+  "description": "A claim, by the observed party, that a logged observation is false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "leafVersion",
+    "type",
+    "leafHash",
+    "claimant",
+    "class",
+    "evidence",
+    "filedAt",
+    "signature"
+  ],
+  "properties": {
+    "leafVersion": {
+      "const": "1.0.0"
+    },
+    "type": {
+      "const": "contradiction"
+    },
+    "leafHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "The accused observation leaf."
+    },
+    "claimant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class": {
+      "enum": [
+        "no_such_request",
+        "status_mismatch",
+        "timing_mismatch",
+        "receipt_forged"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement"
+      ],
+      "properties": {
+        "accessLogExcerpt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "filedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

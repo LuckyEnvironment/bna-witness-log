@@ -1,0 +1,39 @@
+{
+  "name": "@bna/witness-log",
+  "version": "0.1.0",
+  "description": "RFC 6962 Merkle log construction and offline proof verification for BNA observations",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "src/",
+    "schemas/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --experimental-test-coverage --test --test-coverage-lines=85",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "keywords": ["bna", "transparency", "merkle", "rfc6962", "rfc8785", "trust"],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.8.2",
+    "typescript": "^5.9.3"
+  }
+}

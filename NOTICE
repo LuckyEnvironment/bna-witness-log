@@ -1,0 +1,23 @@
+BNA
+Copyright 2026 BNA
+
+This product includes software developed by BNA.
+
+All source code, schemas and test vectors in this repository are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+Unlike @bna/probe-protocol, this package carries no prose specification and is
+therefore not dual-licensed. It deliberately implements two external
+specifications without modification:
+
+  - RFC 6962, the Certificate Transparency Merkle tree construction
+  - RFC 8785, the JSON Canonicalization Scheme
+
+Neither is BNA's work. The reference vectors under test/fixtures/ are the
+published values from the Certificate Transparency test corpus, reproduced so
+that a third party can check this implementation against the standard rather
+than against BNA's description of it.
+
+Using someone else's construction is the point: a verifier BNA wrote is a
+verifier BNA could have broken. Any conforming CT verifier checks these proofs
+with the leaf bytes swapped and nothing else changed.

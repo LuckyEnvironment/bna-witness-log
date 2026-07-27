@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bna.dev/schemas/score-bundle/1.0.0.json",
+  "title": "BNA score bundle",
+  "description": "Everything needed to verify a published score offline: the leaves it was computed from, the tree head they are committed to, and the arithmetic claimed over them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agentId",
+    "period",
+    "sth",
+    "leaves",
+    "derived",
+    "grades",
+    "methodologyVersion"
+  ],
+  "$defs": {
+    "signedTreeHead": {
+      "title": "BNA signed tree head",
+      "description": "The log's commitment to its contents at one size.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logId",
+        "treeSize",
+        "rootHash",
+        "timestamp",
+        "signature"
+      ],
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treeSize": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rootHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "observationLeaf": {
+      "title": "BNA observation leaf",
+      "description": "One HTTP probe, committed to the witness log before it may affect a score. Hashed as SHA-256(0x00 || RFC 8785 canonical JSON of this object).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "leafVersion",
+        "type",
+        "target",
+        "agentId",
+        "targetKeyId",
+        "vantage",
+        "probeKeyId",
+        "nonce",
+        "requestedAt",
+        "method",
+        "outcome",
+        "reason",
+        "status",
+        "ms",
+        "responseDigest",
+        "receipt"
+      ],
+      "properties": {
+        "leafVersion": {
+          "const": "1.0.0"
+        },
+        "type": {
+          "const": "observation"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "agentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The registered agent this observation is about, or null when there is none — a local `bna probe` of an arbitrary URL, for instance. Null is the honest value: inventing an identifier so the field could be a string would put a fabricated fact in the log. A leaf with a null agentId cannot appear in any agent's score bundle, so it can never contribute to a published number."
+        },
+        "targetKeyId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The kid from the target's x-bna.probe-key, or null if it declares none."
+        },
+        "vantage": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The specific origin the probe left from, not the region set."
+        },
+        "probeKeyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22}$",
+          "description": "16 cryptographically random bytes, base64url unpadded. Generated and committed before the request is sent, so it cannot be minted afterwards to match a story."
+        },
+        "requestedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+          "description": "When the request left. Fixed before the outcome is known."
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failure",
+            "not_attempted"
+          ],
+          "description": "probe-protocol SPEC.md section 2.2."
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "responseDigest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "SHA-256 over a normalised response head only — never the body. The status line, then a fixed allowlist of headers, lowercased and sorted. This is a retention commitment: no payload is retained, so the log cannot become a copy of what agents returned."
+        },
+        "receipt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The BNA-Probe-Receipt response header, stored verbatim. Not verified at this milestone."
+        }
+      }
+    }
+  },
+  "properties": {
+    "agentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        }
+      }
+    },
+    "sth": {
+      "$ref": "#/$defs/signedTreeHead"
+    },
+    "leaves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "leaf",
+          "index",
+          "grade",
+          "proof"
+        ],
+        "properties": {
+          "leaf": {
+            "$ref": "#/$defs/observationLeaf"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "grade": {
+            "enum": [
+              "attested",
+              "logged",
+              "disputed",
+              "poisoned"
+            ]
+          },
+          "proof": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "description": "Inclusion proof for this leaf against sth.rootHash."
+          }
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested",
+        "attempted",
+        "success",
+        "failure",
+        "notAttempted",
+        "uptimePct",
+        "avgLatencyMs"
+      ],
+      "properties": {
+        "requested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failure": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notAttempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uptimePct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Null when attempted is 0. Never 0 — see SPEC.md section 2.3."
+        },
+        "avgLatencyMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "grades": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attested",
+        "logged",
+        "disputed",
+        "poisoned"
+      ],
+      "properties": {
+        "attested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disputed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "poisoned": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "methodologyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
