@@ -28,9 +28,17 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run test"
   },
-  "keywords": ["bna", "transparency", "merkle", "rfc6962", "rfc8785", "trust"],
+  "keywords": [
+    "bna",
+    "transparency",
+    "merkle",
+    "rfc6962",
+    "rfc8785",
+    "trust"
+  ],
   "license": "Apache-2.0",
   "devDependencies": {
+    "@bna/probe-protocol": "file:../probe-protocol",
     "@types/node": "^26.1.1",
     "eslint": "^9.39.1",
     "prettier": "^3.8.2",

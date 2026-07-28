@@ -35,7 +35,43 @@ export {
 } from "./merkle.js";
 
 export {
+  b64urlDecode,
+  b64urlEncode,
+  parseCompactJws,
+  prepareCompactJwsSigner,
+  signCompactJws,
+  signDetachedJws,
+  verifyCompactJws,
+  verifyDetachedJws
+} from "./jws.js";
+
+export {
+  DEFAULT_DEADLINE_MS,
+  DEFAULT_SKEW_MS,
+  gradeLeaf,
+  verifyReceipt
+} from "./receipt.js";
+
+export { renderDefectRatePage } from "./defect-page.js";
+
+export {
+  CONTRADICTION_CLASSES,
+  RESPONSE_DEADLINE_MS,
+  RESOLUTIONS,
+  WEIGHTS,
+  claimantStanding,
+  contradictionHashOf,
+  contradictionStatus,
+  countsTowardScore,
+  defectRate,
+  deriveGrade,
+  isUpholding,
+  openQueue
+} from "./contradiction.js";
+
+export {
   CONTRADICTION_LEAF_SCHEMA,
+  RESOLUTION_LEAF_SCHEMA,
   LEAF_VERSION,
   OBSERVATION_LEAF_SCHEMA,
   SCHEMAS,

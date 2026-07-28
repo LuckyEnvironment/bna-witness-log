@@ -1,0 +1,117 @@
+{
+  "description": "Shared receipt JWS vectors. Every implementation — JavaScript, Go, Python — must produce these exact tokens for these payloads and keys, byte for byte. Ed25519 (RFC 8032) and RSASSA-PKCS1-v1_5 are both deterministic, so a mismatch is a bug and never a nondeterminism artefact.",
+  "warning": "THESE PRIVATE KEYS ARE TEST FIXTURES. They are published in a public repository and must never sign anything real.",
+  "header": {
+    "note": "Every token uses this protected header shape.",
+    "template": {
+      "alg": "<algorithm>",
+      "typ": "JOSE",
+      "kid": "<keyId>"
+    }
+  },
+  "keys": {
+    "EdDSA": {
+      "public": {
+        "crv": "Ed25519",
+        "x": "pJOn-MtaBVo9hkZQ8gyaPL--8_EB3fDqMopSaduoehI",
+        "kty": "OKP",
+        "kid": "acme-probe-2026q3"
+      },
+      "private": {
+        "crv": "Ed25519",
+        "d": "H8CE4fsuB8t8yC5uupF8EelfTW8OUZhujQUu2wovoxM",
+        "x": "pJOn-MtaBVo9hkZQ8gyaPL--8_EB3fDqMopSaduoehI",
+        "kty": "OKP",
+        "kid": "acme-probe-2026q3"
+      }
+    },
+    "RS256": {
+      "public": {
+        "kty": "RSA",
+        "n": "vFkHFuJd4SEnO8Dj6m6GH8wod6wPOe_2zWdnGwYt3UuujeomF-r6py1ze-q0ei65V4NG-PlOFmZB1KAL5RkXQBo_9tmN2EY7urz0wZZpQ7K3F_xTga9L_gaMCI1YQY1ObFqVMukRQ1Krggr_-vMWUB68DfehcdtzQ5kMxG1kwKZv3vK6HY7cRrWzUy_tok7-wbTmSxN6rCTbJjVibunGfWDfEiWCJ4UJDO7QG0JGkdynSfg-TK7s6VCL9L9aopBVf3OzsWzJV-Q5-Z93reomYL6Bakkfa_Cotf_tkD62NnzV6VzvbP9hCZVBCdOl7WdtQ18OEW1I7gLjnj8inN27YQ",
+        "e": "AQAB",
+        "kid": "acme-probe-rsa-2026q3"
+      },
+      "private": {
+        "kty": "RSA",
+        "n": "vFkHFuJd4SEnO8Dj6m6GH8wod6wPOe_2zWdnGwYt3UuujeomF-r6py1ze-q0ei65V4NG-PlOFmZB1KAL5RkXQBo_9tmN2EY7urz0wZZpQ7K3F_xTga9L_gaMCI1YQY1ObFqVMukRQ1Krggr_-vMWUB68DfehcdtzQ5kMxG1kwKZv3vK6HY7cRrWzUy_tok7-wbTmSxN6rCTbJjVibunGfWDfEiWCJ4UJDO7QG0JGkdynSfg-TK7s6VCL9L9aopBVf3OzsWzJV-Q5-Z93reomYL6Bakkfa_Cotf_tkD62NnzV6VzvbP9hCZVBCdOl7WdtQ18OEW1I7gLjnj8inN27YQ",
+        "e": "AQAB",
+        "d": "BOj7PtT65o4TNEMUjf2AoJ6VZX1GTlfbosIx1WoFUxIQhGGYyaHWE_qi2pWlS9Qg_8-Lz5zMNNhImg7sEHZlfUXR6hEE2iEGmJkpdkyCBQJJNKZe1PApdn9cMjLhHKBe7YM1BYU-7nbewr6fqr6gk8khVOniOxIiAJ6iTxKdAEqq7y--SLNEg5aeGQDsjV_Qz5jK3xiH-dlT2mruGJ7wxo2guM1V29o5HMIqgfFOTCdBA83EaUzavmQHdT0_6OoHv4JTQ9u7J-_CqsbowJw0cDOtPA3Cmoo6YLV_9NUnPL00jR0SpYacziuLIc_NB7TPVncfG8T7nHmQCKmiKdqLEw",
+        "p": "-hVVQrdnZbGtfQnBq2AB5Q5VfKzb9mT03bOLf_E4VOScZXYH25eKC5o_8lZJx-ZqiABJtkfRKqSVoejkqa7L3c4kx8dQ7aEnZ-5u72lNDmLe7ilbyQlKvc5Gb40xsjCeJULQjhcLai4RSKS0lBB9WcrO0tBErs2WF1ecK1HwxL8",
+        "q": "wM3IswsehAOrIlcQE51F9I2_Y6QmbJ8Y9Z6ZU0_pbJP8ssivMfWiSmSho_186qKFzQR9IIuIHohXcZxEmua9jPa_aNpNJzUjq2Evjc8lcKKt1pJdixVuaiDBtWcNTg8-UZrXoqaaPGpVsx27rN7PsqI5idyHKxouPSVY5Ynm598",
+        "dp": "cJWqDJ8ErYOP1vrNdZmDQNtzIO2xGPvaQPTTmIXAFnfU8NhyMSnHu_F1WGQAUz4oN5HpnWY3hDsUIg_24W0P2oszg7z3cgNa-i8dQirlxdQ9CHsWFytXuptimlW2ScIZcCzkNxOoz-RtY4bCxOWniQUEl2OriAaFy3xlkhsRiYE",
+        "dq": "vH5zYNfWFaqgfQoxJXv1EIokOv4Yssk4VamgrNrLkuN7gi7BWU6UQ7bucK06mwoZVb61tkOz6GXTV7c3O1mqp031BEWoeFRzcvGo1DNYny3sVoLyATAKqqcrunXthAtTGeUQPGw1DivHbT38ZZ3P4QzIxAdd_r2xxwXkS0TvAnE",
+        "qi": "qRZX1RFVDuGArCGgDx_wjBXriB0zuQvhDJCw9JEFlB3fbJKPKt4y9qUSMVSpXStZOrY68niwnK09onFBZEnnWO-XPkj3wj2K4ae6ZrPNGxsW2NMv0Aj_Xy1W6vQs-RLJ0kFAZ7XPtDP82BCZaRyOGCcYFQR2nFQcbc4ZwuhEhwE",
+        "kid": "acme-probe-rsa-2026q3"
+      }
+    }
+  },
+  "vectors": [
+    {
+      "algorithm": "EdDSA",
+      "keyId": "acme-probe-2026q3",
+      "payload": {
+        "nonce": "7qGjdDQhvL_k192Z5VqrDA",
+        "observedAt": "2026-07-27T14:03:22.181Z",
+        "status": 200,
+        "target": "https://agent.example.com/a2a"
+      },
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLTIwMjZxMyJ9.eyJub25jZSI6IjdxR2pkRFFodkxfazE5Mlo1VnFyREEiLCJvYnNlcnZlZEF0IjoiMjAyNi0wNy0yN1QxNDowMzoyMi4xODFaIiwic3RhdHVzIjoyMDAsInRhcmdldCI6Imh0dHBzOi8vYWdlbnQuZXhhbXBsZS5jb20vYTJhIn0.TZ9ogYC-i6u_fc2LwricQ2rBuSDC4qLtufUuAMlJ3PthpRDCvCSw7txtWOinHGnszqZxKIh9o3CgwUid8jriDw"
+    },
+    {
+      "algorithm": "EdDSA",
+      "keyId": "acme-probe-2026q3",
+      "payload": {
+        "nonce": "hLgMce4COYWqXT-fZ4VhRw",
+        "observedAt": "2026-07-27T14:03:23.004Z",
+        "status": 503,
+        "target": "https://agent.example.com/a2a"
+      },
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLTIwMjZxMyJ9.eyJub25jZSI6ImhMZ01jZTRDT1lXcVhULWZaNFZoUnciLCJvYnNlcnZlZEF0IjoiMjAyNi0wNy0yN1QxNDowMzoyMy4wMDRaIiwic3RhdHVzIjo1MDMsInRhcmdldCI6Imh0dHBzOi8vYWdlbnQuZXhhbXBsZS5jb20vYTJhIn0.0dNOpMnbR9Dks8dqWrKtmtOnhXsMS94hHDZP27oGJtDKjHGfvi2Q4_AErXDdhIHqcQqw4D3MlS8ASd1ZgRuTDw"
+    },
+    {
+      "algorithm": "EdDSA",
+      "keyId": "acme-probe-2026q3",
+      "payload": {
+        "nonce": "AAAAAAAAAAAAAAAAAAAAAA",
+        "observedAt": "2026-01-01T00:00:00.000Z",
+        "status": 404,
+        "target": "https://agent.example.com/a2a?q=1&r=2"
+      },
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLTIwMjZxMyJ9.eyJub25jZSI6IkFBQUFBQUFBQUFBQUFBQUFBQUFBQUEiLCJvYnNlcnZlZEF0IjoiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwic3RhdHVzIjo0MDQsInRhcmdldCI6Imh0dHBzOi8vYWdlbnQuZXhhbXBsZS5jb20vYTJhP3E9MSZyPTIifQ.Zi_hL_MAMloHjRRg5P8vc3klzeWsNZWbkiI7VsscKhJzbY18t-nvU7VUi6rs-Y-jLcO4IE9-6WDxl4RtLdhPAg"
+    },
+    {
+      "algorithm": "EdDSA",
+      "keyId": "acme-probe-2026q3",
+      "payload": {
+        "nonce": "zzzz9999____----AAAABB",
+        "observedAt": "2026-12-31T23:59:59.999Z",
+        "status": 301,
+        "target": "https://xn--bcher-kva.example/a2a"
+      },
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLTIwMjZxMyJ9.eyJub25jZSI6Inp6eno5OTk5X19fXy0tLS1BQUFBQkIiLCJvYnNlcnZlZEF0IjoiMjAyNi0xMi0zMVQyMzo1OTo1OS45OTlaIiwic3RhdHVzIjozMDEsInRhcmdldCI6Imh0dHBzOi8veG4tLWJjaGVyLWt2YS5leGFtcGxlL2EyYSJ9.QRNx0yaakXx4fETWDVr0d5lszPRiR-VwYdtkd_SLFhWImIJb5LSJ0wWC-aAmaV7bEdvgXjawAvopxsieOOnVCw"
+    },
+    {
+      "algorithm": "RS256",
+      "keyId": "acme-probe-rsa-2026q3",
+      "payload": {
+        "nonce": "7qGjdDQhvL_k192Z5VqrDA",
+        "observedAt": "2026-07-27T14:03:22.181Z",
+        "status": 200,
+        "target": "https://agent.example.com/a2a"
+      },
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLXJzYS0yMDI2cTMifQ.eyJub25jZSI6IjdxR2pkRFFodkxfazE5Mlo1VnFyREEiLCJvYnNlcnZlZEF0IjoiMjAyNi0wNy0yN1QxNDowMzoyMi4xODFaIiwic3RhdHVzIjoyMDAsInRhcmdldCI6Imh0dHBzOi8vYWdlbnQuZXhhbXBsZS5jb20vYTJhIn0.VG8ow9QwedLUUC1AJTw4eosQk5yKsdq4cph3RGfXE7Wc2DEGlnr-QBVBtAqHrMgz9jiKJqzFa0dKWxYc3Y65ZNcLnH0laFK8zfnxR1svFwKy9T-w-zHqDFv9pBdQ9scVP7cVl35Wsz8rqfftPpw8sYDsqC85eAWsFGotYA0rAv1FuVaobaTimynDlPELxT-NxjcHOVqpE1t4pzSgOZlytYjmN6dr9REVIcyoRPsksQiCDZCilSbsbgEETpvWT9cgjfeNAwVYvT2mp-41wlzhoTWg7976e0vTb_Y5uuAsc8i1zT6MwxWw3xKU_BwgxWjxLUkpyuWFkGzruUKqf0RhNA"
+    },
+    {
+      "algorithm": "RS256",
+      "keyId": "acme-probe-rsa-2026q3",
+      "payload": {
+        "nonce": "hLgMce4COYWqXT-fZ4VhRw",
+        "observedAt": "2026-07-27T14:03:23.004Z",
+        "status": 503,
+        "target": "https://agent.example.com/a2a"
+      },
+      "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJhY21lLXByb2JlLXJzYS0yMDI2cTMifQ.eyJub25jZSI6ImhMZ01jZTRDT1lXcVhULWZaNFZoUnciLCJvYnNlcnZlZEF0IjoiMjAyNi0wNy0yN1QxNDowMzoyMy4wMDRaIiwic3RhdHVzIjo1MDMsInRhcmdldCI6Imh0dHBzOi8vYWdlbnQuZXhhbXBsZS5jb20vYTJhIn0.dNyWmbkjiPHExRgAzR1D9jW5g8Mbh6m-iCHNyQhXpRaw0BUv0BriXOqgh88Zg32DhUr3VVWwlkxwnjc3GgF8CJ8uatC0mqnf1V0IhKzOBkPLKqgHZmTL1-oo7Y_tCNFIx14xjBaeosezLFvS6XWfu2DAQhN38JCfxBam4QYc7Ha8IIvhhL-BgDrTeQ-wDhjip-_INxNnHc9QdqXBHUCNkitLyAftdlyflbfZTlinLDLcdSqAg1jXaNTl-BBaPvD3zrdFg5gdy_pHMZstS9iBvbHhT9BLtgCJNTShIS45p4GT_oXc6FdZrdUzNyhUmLAp1Ln_sSyx9QTGY2uqBeCfeg"
+    }
+  ]
+}

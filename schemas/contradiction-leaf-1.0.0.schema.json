@@ -11,6 +11,7 @@
     "leafHash",
     "claimant",
     "class",
+    "weight",
     "evidence",
     "filedAt",
     "signature"
@@ -38,6 +39,13 @@
         "timing_mismatch",
         "receipt_forged"
       ]
+    },
+    "weight": {
+      "enum": [
+        "full",
+        "advisory"
+      ],
+      "description": "`full` is a filing signed by the key the accused agent's card publishes — the measured party saying BNA got it wrong. `advisory` is anyone else. Both are logged; only `full` starts the 30-day clock and only `full` marks a leaf disputed, because letting any passer-by put a leaf on the path to exclusion is the abuse this distinction exists to prevent."
     },
     "evidence": {
       "type": "object",

@@ -134,7 +134,7 @@ export const CONTRADICTION_LEAF_SCHEMA = Object.freeze({
   description: "A claim, by the observed party, that a logged observation is false.",
   type: "object",
   additionalProperties: false,
-  required: ["leafVersion", "type", "leafHash", "claimant", "class", "evidence", "filedAt", "signature"],
+  required: ["leafVersion", "type", "leafHash", "claimant", "class", "weight", "evidence", "filedAt", "signature"],
   properties: {
     leafVersion: { const: "1.0.0" },
     type: { const: "contradiction" },
@@ -145,6 +145,11 @@ export const CONTRADICTION_LEAF_SCHEMA = Object.freeze({
     },
     claimant: { type: "string", minLength: 1 },
     class: { enum: ["no_such_request", "status_mismatch", "timing_mismatch", "receipt_forged"] },
+    weight: {
+      enum: ["full", "advisory"],
+      description:
+        "`full` is a filing signed by the key the accused agent's card publishes — the measured party saying BNA got it wrong. `advisory` is anyone else. Both are logged; only `full` starts the 30-day clock and only `full` marks a leaf disputed, because letting any passer-by put a leaf on the path to exclusion is the abuse this distinction exists to prevent."
+    },
     evidence: {
       type: "object",
       additionalProperties: false,
@@ -174,6 +179,38 @@ export const STH_SCHEMA = Object.freeze({
     rootHash: { type: "string", pattern: SHA256_PATTERN },
     timestamp: { type: "string", pattern: TIMESTAMP_PATTERN },
     signature: { type: "string", minLength: 1 }
+  }
+});
+
+/**
+ * A decision on a filed contradiction.
+ *
+ * Every transition is itself a leaf in the same tree, so a resolution inherits
+ * the tamper-evidence of the thing it decides and cannot be quietly replaced.
+ * `timeout` is recorded like any other outcome even though nobody acted: the
+ * absence of a response within 30 days is the decision, and it resolves against
+ * BNA.
+ */
+export const RESOLUTION_LEAF_SCHEMA = Object.freeze({
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  $id: "https://bna.dev/schemas/resolution-leaf/1.0.0.json",
+  title: "BNA contradiction resolution",
+  description: "One state transition on a filed contradiction, recorded as a leaf.",
+  type: "object",
+  additionalProperties: false,
+  required: ["leafVersion", "type", "contradictionHash", "state", "decidedAt", "reason"],
+  properties: {
+    leafVersion: { const: "1.0.0" },
+    type: { const: "resolution" },
+    contradictionHash: { type: "string", minLength: 1 },
+    state: {
+      enum: ["withdrawn", "upheld", "timeout"],
+      description:
+        "`withdrawn` — BNA produced the receipt, or the claimant retracted. `upheld` — the accused leaf is regraded poisoned, excluded from every score and retained forever. `timeout` — no response within 30 days, which resolves as upheld."
+    },
+    decidedAt: { type: "string", pattern: TIMESTAMP_PATTERN },
+    reason: { type: "string", minLength: 1 },
+    signature: { type: ["string", "null"] }
   }
 });
 
@@ -295,5 +332,6 @@ export const SCHEMAS = Object.freeze({
   "observation-leaf-1.0.0.schema.json": OBSERVATION_LEAF_SCHEMA,
   "contradiction-leaf-1.0.0.schema.json": CONTRADICTION_LEAF_SCHEMA,
   "signed-tree-head-1.0.0.schema.json": STH_SCHEMA,
+  "resolution-leaf-1.0.0.schema.json": RESOLUTION_LEAF_SCHEMA,
   "score-bundle-1.0.0.schema.json": SCORE_BUNDLE_SCHEMA
 });

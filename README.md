@@ -30,7 +30,7 @@ This is the important section, so it comes before the API.
 
 - **That the observation happened.** A log proves BNA committed to a measurement early and has not edited it since. It does not prove BNA ever sent the request. A fabricated observation, committed honestly and never altered, produces a perfectly valid set of proofs.
 
-  This is not a gap to be closed by better hashing. It is closed from the other side: the probe sends a random nonce in a `BNA-Probe-Nonce` header, so the *target* holds an independent record of the same event. A vendor who finds a logged observation with no matching request in their own access log can prove the measurement never happened. That is `bna witness`, and it ships in M3.
+  This is not a gap to be closed by better hashing. It is closed from the other side: the probe sends a random nonce in a `BNA-Probe-Nonce` header, so the *target* holds an independent record of the same event. A vendor who finds a logged observation with no matching request in their own access log can prove the measurement never happened. That is `bna reconcile`, and it ships in M3.
 
 - **That a failure was real.** A failure cannot be attested by the party that failed — if the endpoint was down there is no receipt, and there never can be. Every `failure` leaf is BNA-asserted only, which is precisely the direction a dishonest rater would want to lie in. The mitigations (multi-vantage corroboration, published egress ranges, adjacent-leaf coherence, and ultimately federation) are described in `SURFACE-05-witness.md` §5. None of them is complete.
 
@@ -85,7 +85,11 @@ await verifyInclusion(hashes[3], 3, hashes.length, proof, root); // true
 | `consistencyProof(oldSize, leafHashes)` | `Uint8Array[]` |
 | `verifyConsistency(oldSize, oldRoot, newSize, newRoot, proof)` | `boolean` |
 
-Also exported: `OBSERVATION_LEAF_SCHEMA`, `CONTRADICTION_LEAF_SCHEMA`, `STH_SCHEMA`, `SCORE_BUNDLE_SCHEMA`, `SCHEMAS`, `LEAF_VERSION`.
+Also exported: `OBSERVATION_LEAF_SCHEMA`, `CONTRADICTION_LEAF_SCHEMA`, `RESOLUTION_LEAF_SCHEMA`, `STH_SCHEMA`, `SCORE_BUNDLE_SCHEMA`, `SCHEMAS`, `LEAF_VERSION`.
+
+Receipts (M2): `verifyReceipt`, `gradeLeaf`, `signCompactJws`, `verifyCompactJws`, `prepareCompactJwsSigner`.
+
+Contradictions (M3): `contradictionStatus`, `deriveGrade`, `countsTowardScore`, `claimantStanding`, `defectRate`, `openQueue`, `renderDefectRatePage`. Every one takes an explicit `now` and reads no clock — that is what makes the 30-day timeout path testable rather than observable only a month after a filing.
 
 ### Builders throw, verifiers do not
 
@@ -118,7 +122,7 @@ The four steps, all offline once the bundle is fetched:
 1. Every leaf has a valid inclusion proof against the bundle's tree head.
 2. That tree head is consistent with one you recorded independently, earlier.
 3. Re-running the probe protocol's §2.3 arithmetic over the leaves reproduces the claimed figures exactly.
-4. No leaf in the set is graded `poisoned`.
+4. No `poisoned` leaf contributed to the score. Poisoned leaves are *disclosed* in the bundle and excluded from the arithmetic — excluded, not deleted, so a reader can see BNA's overturned measurements rather than having them quietly removed.
 
 Shipped as one command in `@bna/cli`:
 
