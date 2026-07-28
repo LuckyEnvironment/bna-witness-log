@@ -37,6 +37,14 @@
     "trust"
   ],
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyEnvironment/bna-witness-log.git"
+  },
+  "homepage": "https://github.com/LuckyEnvironment/bna-witness-log#readme",
+  "bugs": {
+    "url": "https://github.com/LuckyEnvironment/bna-witness-log/issues"
+  },
   "devDependencies": {
     "@bna/probe-protocol": "file:../probe-protocol",
     "@types/node": "^26.1.1",
